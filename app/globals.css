@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+/* Weight utilities used in markup */
+.font-600 { font-weight: 600; }
+.font-700 { font-weight: 700; }
+.font-800 { font-weight: 800; }
+.font-900 { font-weight: 900; }
+
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0E0F13;
+  color: #EDEEF2;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.001ms !important; }
+}
+
+/* Grain / film texture overlay */
+.film-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Editing timeline signature element */
+.timeline-track {
+  position: relative;
+  height: 3px;
+  background: linear-gradient(90deg, #2A2E3A 0%, #2A2E3A 100%);
+  overflow: visible;
+}
+.timeline-track::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  height: 7px;
+  width: var(--progress, 0%);
+  background: linear-gradient(90deg, #F5A623, #FFCE5C);
+  transition: width 0.1s linear;
+  box-shadow: 0 0 12px rgba(245,166,35,0.5);
+}
+.playhead-marker {
+  position: absolute;
+  top: -6px;
+  height: 15px;
+  width: 2px;
+  background: #FFCE5C;
+  left: var(--progress, 0%);
+  transition: left 0.1s linear;
+}
+.playhead-marker::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -4px;
+  width: 10px;
+  height: 8px;
+  background: #FFCE5C;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Reveal-on-scroll. Content is ALWAYS visible; the .in class just adds a
+   subtle entrance animation. Never traps content at opacity 0. */
+.reveal { opacity: 1; }
+.reveal.in { animation: fadeUp 0.6s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal.in { animation: none; }
+}
+
+/* Video card frame — mimics a clip on a timeline */
+.clip-frame {
+  border: 1px solid #2A2E3A;
+  background: #16181F;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.clip-frame:hover {
+  transform: translateY(-4px);
+  border-color: #F5A623;
+}
+
+.tab-eyebrow {
+  letter-spacing: 0.35em;
+}
+
+::selection {
+  background: #F5A623;
+  color: #0E0F13;
+}
